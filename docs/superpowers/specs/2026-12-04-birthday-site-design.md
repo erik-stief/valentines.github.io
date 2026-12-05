@@ -50,7 +50,7 @@ window.CONTENT = {
 
 `gate → cake → memories → letter → gifts → finale`. On reaching finale, `localStorage["bday-done"]="1"`; subsequent visits land on the **hub** (scrapbook tabs linking to cake / memories / letter / gifts). Progress through the journey is also stored so a refresh resumes at the current screen.
 
-**Test flags (query string):** `?skip` bypasses the gate; `?reset` clears localStorage; `?now=<ISO>` fakes the current time for the countdown.
+**Test flags (query string):** `?skip` bypasses the gate; `?reset` clears localStorage; `?now=<ISO>` fakes the current time for the countdown; `?screen=<name>` jumps straight to a screen (for headless screenshots). Run `?reset` on her device before handing it over.
 
 ## Look — cozy scrapbook
 
