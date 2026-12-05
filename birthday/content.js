@@ -41,7 +41,8 @@ window.CONTENT = {
     { photo: "photos/photo-07.jpg", caption: "Nap champion 😴", date: "", back: "My favourite cozy girl (and her blanket buddy)." },
     { photo: "photos/photo-06.jpg", caption: "The whole crew", date: "", back: "So many people who love you, and I'm the luckiest one of them." },
     { photo: "photos/photo-10.jpg", caption: "Family time", date: "", back: "Every day with your people is a good day." },
-    { photo: "photos/photo-03.jpg", caption: "Getting festive", date: "", back: "Your holiday spirit makes everything feel like home 🎄" }
+    { photo: "photos/photo-03.jpg", caption: "Getting festive", date: "", back: "Your holiday spirit makes everything feel like home 🎄" },
+    { photo: "photos/photo-cat.jpg", caption: "Cantaloupe 🍈", date: "", back: "The fruit-flavoured gremlin himself. Tackling his football like a pro 🏈😼" }
   ],
 
   letter: {
