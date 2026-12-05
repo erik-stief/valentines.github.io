@@ -260,3 +260,25 @@ h2 { font-size: 2rem; }
   background: var(--ink); color: #fff; padding: 4px 14px; border-radius: 999px; font-size: 1rem;
 }
 .coupon:not(.locked) .lock { display: none; }
+
+/* ---------- Finale ---------- */
+.bouquet { display: block; width: min(300px, 80vw); height: auto; margin: 10px auto 0; }
+.bloom .stem { stroke-dasharray: 260; stroke-dashoffset: 260; animation: draw 1.2s ease var(--d, 0s) forwards; }
+.bloom .leaf { opacity: 0; animation: fadeIn .5s ease var(--d, 0s) forwards; }
+.bloom .flower {
+  transform-box: fill-box; transform-origin: center; transform: scale(0) rotate(-90deg);
+  animation: bloomIn .9s cubic-bezier(.34, 1.56, .64, 1) var(--d, 0s) forwards;
+}
+.bloom .wrap { animation: fadeIn .6s ease both; }
+.bloom .finale-text, .bloom [data-go] { opacity: 0; animation: fadeIn 1s ease 2.6s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes bloomIn { to { transform: scale(1) rotate(0); } }
+.finale-text { font-size: 2.8rem; color: var(--rose); }
+.hearts span { position: fixed; bottom: -40px; font-size: 1.6rem; pointer-events: none; z-index: 90; animation: floatUp linear forwards; }
+@keyframes floatUp { to { transform: translateY(-115vh) rotate(25deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .bloom .stem, .bloom .leaf, .bloom .flower, .bloom .finale-text, .bloom [data-go] {
+    animation: none; opacity: 1; stroke-dashoffset: 0; transform: none;
+  }
+  .hearts { display: none; }
+}

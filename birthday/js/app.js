@@ -19,7 +19,7 @@
   var bootReal = Date.now();
   var inits = {}, inited = {};
 
-  function sectionEl(name) { return document.querySelector('[data-screen="' + name + '"]'); }
+  function sectionEl(name) { return document.querySelector('section[data-screen="' + name + '"]'); }
 
   function relabelNextButtons() {
     if (!state.done) return;
@@ -35,8 +35,8 @@
     show: function (name) {
       var el = sectionEl(name);
       if (!el) { console.error('No screen named ' + name); return; }
-      document.querySelectorAll('[data-screen]').forEach(function (s) { s.classList.toggle('active', s === el); });
-      document.body.dataset.screen = name;
+      document.querySelectorAll("section[data-screen]").forEach(function (s) { s.classList.toggle('active', s === el); });
+      document.body.dataset.current = name;
       window.scrollTo(0, 0);
       if (!inited[name] && inits[name]) { inited[name] = true; inits[name](el); }
       if (name === 'finale') state.done = true;
