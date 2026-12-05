@@ -53,9 +53,10 @@ test('startScreen picks the right entry point', () => {
   const none = { skip: false, reset: false, now: null, screen: null };
   assert.equal(L.startScreen({ done: false, current: null }, none), 'gate');
   assert.equal(L.startScreen({ done: false, current: null }, { ...none, skip: true }), 'cake');
-  assert.equal(L.startScreen({ done: false, current: 'memories' }, none), 'memories');
+  // Every visit starts the journey from the top, whatever happened on earlier visits.
+  assert.equal(L.startScreen({ done: false, current: 'memories' }, none), 'gate');
   assert.equal(L.startScreen({ done: false, current: 'bogus' }, none), 'gate');
-  assert.equal(L.startScreen({ done: true, current: 'finale' }, none), 'hub');
+  assert.equal(L.startScreen({ done: true, current: 'finale' }, none), 'gate');
   assert.equal(L.startScreen({ done: true, current: null }, { ...none, screen: 'cake' }), 'cake');
 });
 

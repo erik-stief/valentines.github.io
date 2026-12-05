@@ -51,12 +51,11 @@
     };
   }
 
+  // Every visit starts the journey from the top (the hub comes after the finale).
+  // Test flags: ?screen=<name> jumps anywhere, ?skip starts at the cake.
   function startScreen(state, flags) {
     if (flags.screen) return flags.screen;
-    if (state.done) return 'hub';
-    var cur = SCREENS.indexOf(state.current) > 0 ? state.current : 'gate';
-    if (cur === 'gate' && flags.skip) return 'cake';
-    return cur;
+    return flags.skip ? 'cake' : 'gate';
   }
 
   function pickToExtinguish(lit, rand) {

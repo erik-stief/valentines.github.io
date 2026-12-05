@@ -1,21 +1,14 @@
 (function () {
   'use strict';
   var L = window.BdayLogic, C = window.CONTENT;
-  var KEY = 'bday-state';
   var flags = L.parseFlags(location.search);
-  if (flags.reset) { try { localStorage.removeItem(KEY); } catch (e) {} }
   L.validateContent(C).forEach(function (msg) { console.error('[content.js] ' + msg); });
 
-  function load() {
-    try {
-      var s = JSON.parse(localStorage.getItem(KEY));
-      if (s && typeof s === 'object') return { done: !!s.done, current: s.current || null };
-    } catch (e) {}
-    return { done: false, current: null };
-  }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
-
-  var state = load();
+  // Progress lives only for this visit: every load starts the journey from the top.
+  // (Older versions saved progress; clear it so nobody is stuck on the hub.)
+  try { localStorage.removeItem('bday-state'); } catch (e) {}
+  var state = { done: false, current: null };
+  function save() {}
   var bootReal = Date.now();
   var inits = {}, inited = {};
 
