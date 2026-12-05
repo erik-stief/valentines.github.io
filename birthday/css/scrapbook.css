@@ -75,3 +75,35 @@ h2 { font-size: 2rem; }
   .screen.active { animation: fadeIn .3s ease both; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
+
+/* ---------- Gate ---------- */
+.countdown h1 { margin-top: 30px; }
+.units { display: flex; justify-content: center; gap: 10px; margin: 26px 0; }
+.units div {
+  background: #fff; width: 72px; padding: 10px 4px 6px;
+  box-shadow: 0 4px 12px rgba(74, 59, 47, .15); transform: rotate(var(--r, 0deg));
+}
+.units div:nth-child(1) { --r: -3deg; }
+.units div:nth-child(2) { --r: 2deg; }
+.units div:nth-child(3) { --r: -1.5deg; }
+.units div:nth-child(4) { --r: 3deg; }
+.units b { display: block; font-family: var(--hand); font-size: 2.4rem; line-height: 1; }
+.units small { color: var(--muted); font-size: .9rem; }
+.sticky {
+  background: #fff3a8; max-width: 340px; margin: 40px auto 0; padding: 26px 20px 18px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, .15); transform: rotate(-1.5deg);
+  animation: fadeIn .6s ease both;
+}
+.q-label { margin: 0; color: var(--muted); }
+.q-text { font-family: var(--hand); font-size: 1.8rem; line-height: 1.15; margin: .2em 0 .6em; }
+.sticky input {
+  width: 100%; font: inherit; font-size: 1.3rem; padding: 8px 10px; text-align: center; outline: none;
+  border: none; border-bottom: 2px dashed var(--ink); background: transparent; color: var(--ink);
+}
+.q-msg { min-height: 1.5em; color: var(--rose); margin: 10px 0 0; }
+.shake { animation: shake .4s; }
+@keyframes shake {
+  0%, 100% { transform: rotate(-1.5deg) translateX(0); }
+  25% { transform: rotate(-1.5deg) translateX(-8px); }
+  75% { transform: rotate(-1.5deg) translateX(8px); }
+}
