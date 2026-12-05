@@ -33,6 +33,7 @@ App.register('gate', function (el) {
     e.preventDefault();
     if (L.isCorrect(input.value, C.secret.answers)) {
       msg.textContent = "It's really you! 🥳";
+      if (window.Music) window.Music.start();   // inside her tap, so the browser allows sound
       input.disabled = true;
       setTimeout(function () { App.next('gate'); }, 800);
       return;

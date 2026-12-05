@@ -90,11 +90,38 @@ test('validateContent accepts good content and flags problems', () => {
 test('spotifyEmbed converts share links to embed links and strips tracking', () => {
   assert.deepEqual(
     L.spotifyEmbed('https://open.spotify.com/track/1Tj2BTNIMWcxmlixm3P06c?si=8gMkxtytRwSgEOSEvGGoeQ&utm_source=sms'),
-    { kind: 'track', src: 'https://open.spotify.com/embed/track/1Tj2BTNIMWcxmlixm3P06c?utm_source=generator' });
+    { kind: 'track', id: '1Tj2BTNIMWcxmlixm3P06c', uri: 'spotify:track:1Tj2BTNIMWcxmlixm3P06c',
+      src: 'https://open.spotify.com/embed/track/1Tj2BTNIMWcxmlixm3P06c?utm_source=generator' });
   assert.equal(L.spotifyEmbed('https://open.spotify.com/intl-fr/playlist/37i9dQZF1DXcBWIGoYBM5M?si=x').src,
     'https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?utm_source=generator');
   assert.equal(L.spotifyEmbed('https://open.spotify.com/album/4aawyAB9vmqN3uQ7FjRGTy').kind, 'album');
   assert.equal(L.spotifyEmbed('https://evil.example.com/track/1Tj2BTNIMWcxmlixm3P06c'), null);
   assert.equal(L.spotifyEmbed('not a url'), null);
   assert.equal(L.spotifyEmbed('https://open.spotify.com/user/someone'), null);
+});
+
+test('shuffleOrder keeps the current song first and returns every song once', () => {
+  let seed = 1; const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  for (let first = 0; first < 6; first++) {
+    const o = L.shuffleOrder(6, first, rand);
+    assert.equal(o[0], first);
+    assert.deepEqual([...o].sort(), [0, 1, 2, 3, 4, 5]);
+  }
+  assert.deepEqual(L.shuffleOrder(1, 0), [0]);
+  assert.deepEqual(L.shuffleOrder(0, 0), []);
+});
+
+test('shuffleOrder actually reorders with a varying random source', () => {
+  let seed = 7; const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  const seen = new Set();
+  for (let k = 0; k < 20; k++) seen.add(L.shuffleOrder(6, 0, rand).join(','));
+  assert.ok(seen.size > 1);
+});
+
+test('songEnded detects the end of a Spotify track', () => {
+  assert.equal(L.songEnded({ duration: 30000, position: 29500, isPaused: false }, 29000), true);
+  assert.equal(L.songEnded({ duration: 30000, position: 0, isPaused: true }, 28500), true);
+  assert.equal(L.songEnded({ duration: 30000, position: 12000, isPaused: true }, 11900), false);
+  assert.equal(L.songEnded({ duration: 30000, position: 0, isPaused: true }, 0), false);
+  assert.equal(L.songEnded({ duration: 0, position: 0, isPaused: true }, 0), false);
 });

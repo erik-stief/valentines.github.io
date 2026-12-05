@@ -82,18 +82,18 @@ window.CONTENT = {
     }
   ],
 
-  // 🎶 button in the corner opens the "Our songs" panel. Nothing plays until she taps.
+  // Music starts when she gets past the secret question; the 🎶 button opens the controls.
   // Our own song file (plays in full). Set to null to drop it.
   music: "../DashBoard/Our%20Relationship%20So%20Far/music/Ordinary%20.mp3",
   musicTitle: "Ordinary",
 
-  // ✏️ ERIK: paste Spotify share links (songs, albums or playlists), one per line.
-  // Full songs play if she's logged into Spotify in the browser; otherwise 30-second previews.
+  // Spotify songs: { url: <share link>, title: <name shown in the list> }. Plays after `music`, in order
+  // (or shuffled). Full songs if she's logged into Spotify in the browser; otherwise 30-second previews.
   spotify: [
-    "https://open.spotify.com/track/1Tj2BTNIMWcxmlixm3P06c", // Elements
-    "https://open.spotify.com/track/1g5i1byPHCxk4SimWBIvg7", // Barefoot Hearts
-    "https://open.spotify.com/track/3vWCKiZLjjFd2ECYl8HVnc", // Dawn
-    "https://open.spotify.com/track/7ETIZFr7163zFcz3RxKk5O", // The First Time
-    "https://open.spotify.com/track/020UjitYfNBmDvriLukdBu"  // Your Nonsense Makes Sense
+    { url: "https://open.spotify.com/track/1Tj2BTNIMWcxmlixm3P06c", title: "Elements" },
+    { url: "https://open.spotify.com/track/1g5i1byPHCxk4SimWBIvg7", title: "Barefoot Hearts" },
+    { url: "https://open.spotify.com/track/3vWCKiZLjjFd2ECYl8HVnc", title: "Dawn" },
+    { url: "https://open.spotify.com/track/7ETIZFr7163zFcz3RxKk5O", title: "The First Time" },
+    { url: "https://open.spotify.com/track/020UjitYfNBmDvriLukdBu", title: "Your Nonsense Makes Sense" }
   ]
 };

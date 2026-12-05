@@ -305,17 +305,26 @@ h2 { font-size: 2rem; }
 .music-head { display: flex; align-items: center; justify-content: space-between; }
 .music-head h2 { margin: 0 0 8px; font-size: 1.8rem; }
 .music-head .close { border: none; background: none; font-size: 1.2rem; color: var(--muted); cursor: pointer; padding: 6px; }
-.songs { display: flex; flex-direction: column; gap: 8px; }
-.our-song {
-  display: grid; grid-template-columns: 44px 1fr; grid-template-rows: auto auto; align-items: center; column-gap: 10px;
-  width: 100%; padding: 10px 12px; border: 2px dashed var(--pink); border-radius: 12px; background: #fff;
-  font: inherit; color: var(--ink); text-align: left; cursor: pointer;
+.now { display: flex; flex-direction: column; margin-bottom: 6px; }
+.now-label { color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .1em; }
+.now-title { font-family: var(--hand); font-size: 1.7rem; line-height: 1.1; }
+.controls { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 6px 0 10px; }
+.controls button {
+  width: 44px; height: 44px; border-radius: 50%; border: 2px dashed var(--pink); background: #fff;
+  font-size: 1.1rem; cursor: pointer; color: var(--ink);
 }
-.our-song .icon {
-  grid-row: span 2; width: 44px; height: 44px; border-radius: 50%; background: var(--rose); color: #fff;
-  display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+.controls button.big { width: 58px; height: 58px; border: none; background: var(--rose); color: #fff; font-size: 1.4rem; box-shadow: 0 3px 0 #b85c5c; }
+.controls button.on { background: var(--pink); border-style: solid; }
+.spotify-slot { height: 0; overflow: hidden; }
+.spotify-slot.active { height: auto; margin-bottom: 8px; }
+.spotify-slot iframe { display: block; width: 100%; border: 0; border-radius: 12px; }
+.queue { list-style: none; margin: 0; padding: 0; counter-reset: q; }
+.queue li { counter-increment: q; }
+.queue button {
+  display: block; width: 100%; padding: 7px 8px; border: none; border-radius: 8px; background: none;
+  font: inherit; font-size: 1.05rem; color: var(--ink); text-align: left; cursor: pointer;
 }
-.our-song .title { font-family: var(--hand); font-size: 1.5rem; line-height: 1; }
-.our-song .sub { color: var(--muted); font-size: .9rem; }
-.spotify { display: block; width: 100%; border: 0; border-radius: 12px; }
+.queue button::before { content: counter(q) ". "; color: var(--muted); }
+.queue li.current button { background: #fff; color: var(--rose); box-shadow: 0 2px 6px rgba(74, 59, 47, .12); }
+.queue li.current button::after { content: " ♪"; }
 .music-panel .hint { margin: 8px 0 0; font-size: .85rem; }

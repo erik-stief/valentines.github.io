@@ -85,7 +85,31 @@
     if (u.protocol !== 'https:' || u.hostname !== 'open.spotify.com') return null;
     var m = u.pathname.match(/^\/(?:intl-[a-z-]+\/)?(track|playlist|album|episode)\/([A-Za-z0-9]+)\/?$/);
     if (!m) return null;
-    return { kind: m[1], src: 'https://open.spotify.com/embed/' + m[1] + '/' + m[2] + '?utm_source=generator' };
+    return {
+      kind: m[1], id: m[2], uri: 'spotify:' + m[1] + ':' + m[2],
+      src: 'https://open.spotify.com/embed/' + m[1] + '/' + m[2] + '?utm_source=generator'
+    };
+  }
+
+  // Play order for n songs with `first` kept at the front and the rest shuffled (Fisher-Yates).
+  function shuffleOrder(n, first, rand) {
+    rand = rand || Math.random;
+    if (n <= 0) return [];
+    var rest = [];
+    for (var i = 0; i < n; i++) if (i !== first) rest.push(i);
+    for (var j = rest.length - 1; j > 0; j--) {
+      var k = Math.floor(rand() * (j + 1));
+      var t = rest[j]; rest[j] = rest[k]; rest[k] = t;
+    }
+    return [first].concat(rest);
+  }
+
+  // Spotify playback_update data -> has the song finished? Either it reached the end, or it
+  // stopped and jumped back to 0 right after being near the end (lastPosition, in ms).
+  function songEnded(d, lastPosition) {
+    if (!d || !(d.duration > 0)) return false;
+    if (d.position >= d.duration - 1000) return true;
+    return !!(d.isPaused && d.position < 1000 && lastPosition >= d.duration - 2500);
   }
 
   function validateContent(c) {
@@ -114,6 +138,8 @@
     pickToExtinguish: pickToExtinguish,
     clearedFraction: clearedFraction,
     spotifyEmbed: spotifyEmbed,
+    shuffleOrder: shuffleOrder,
+    songEnded: songEnded,
     validateContent: validateContent
   };
 });
