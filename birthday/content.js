@@ -23,18 +23,21 @@ window.CONTENT = {
     ]
   },
 
-  // ✏️ ERIK: these reuse the Valentine's photos + lines. Swap in new ones (put files in birthday/photos/).
+  // Photos from Teams (Downloads/Image*.jpg), resized into birthday/photos/.
+  // ✏️ ERIK: captions describe the photo; rewrite the `back` notes and add dates if you like.
   memories: [
-    { photo: P + "love.JPG", caption: "My one and only", date: "", back: "You are truly my one and only true love." },
-    { photo: P + "dolled.JPEG", caption: "All dolled up", date: "", back: "You are, without a doubt, the most beautiful woman I know. (｡･ω･｡)ﾉ♡" },
-    { photo: P + "york.JPG", caption: "New York", date: "", back: "One day I will marry you, I promise (ring)!" },
-    { photo: P + "Book.png", caption: "Our story", date: "", back: "You've written your way into my heart, and I never want our story to end!" },
-    { photo: P + "Christmas.png", caption: "Ugly Christmas PJs", date: "", back: "Look at us in our ugly christmas PJs!!! o(≧v≦)o" },
-    { photo: P + "Hippies.png", caption: "Costume crew", date: "", back: "I am honoured to be able to dress up in goofy costumes year after year with you!" },
-    { photo: P + "Leafs.png", caption: "Leafs fan", date: "", back: "I've never seen such a cute leafs fan!" },
-    { photo: P + "Milo.png", caption: "Favourite photo", date: "", back: "This is my favourite photo of us, we will have to recreate it with our own dog someday." },
-    { photo: P + "Hike.png", caption: "Puzzle pieces", date: "", back: "I love how well you fit into my life, you were the piece of the puzzle that completes me." },
-    { photo: P + "family.png", caption: "Selfie duty", date: "", back: "Guess I will have to fight for my spot as designated selfie taker." }
+    { photo: "photos/photo-01.jpg", caption: "All dressed up 🎄", date: "", back: "✏️ ERIK: Look at us! You looked absolutely stunning that night." },
+    { photo: "photos/photo-08.jpg", caption: "Sailing days ⛵", date: "", back: "✏️ ERIK: Sun, water, and you. Perfect day." },
+    { photo: "photos/photo-04.jpg", caption: "Paddleboard crew", date: "", back: "✏️ ERIK: a line about this day on the lake." },
+    { photo: "photos/photo-05.jpg", caption: "Queen of the lake", date: "", back: "✏️ ERIK: a line about this photo." },
+    { photo: "photos/photo-13.jpg", caption: "Haunt at Wonderland 👻", date: "", back: "✏️ ERIK: You were braver than me (maybe)." },
+    { photo: "photos/photo-11.jpg", caption: "Glow-in-the-dark adventures", date: "", back: "✏️ ERIK: a line about this night." },
+    { photo: "photos/photo-12.jpg", caption: "Pulling the sword 🗡️", date: "", back: "✏️ ERIK: Clearly the chosen one." },
+    { photo: "photos/photo-07.jpg", caption: "Nap champion 😴", date: "", back: "✏️ ERIK: My favourite cozy girl (and her blanket buddy)." },
+    { photo: "photos/photo-06.jpg", caption: "The whole crew", date: "", back: "✏️ ERIK: a line about everyone who loves you." },
+    { photo: "photos/photo-10.jpg", caption: "Family time", date: "", back: "✏️ ERIK: a line about this day." },
+    { photo: "photos/photo-03.jpg", caption: "Getting festive", date: "", back: "✏️ ERIK: a line about this one." },
+    { photo: P + "Milo.png", caption: "Favourite photo", date: "", back: "This is my favourite photo of us, we will have to recreate it with our own dog someday." }
   ],
 
   letter: {
