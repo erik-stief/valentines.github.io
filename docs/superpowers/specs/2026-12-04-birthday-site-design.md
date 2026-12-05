@@ -67,7 +67,7 @@ window.CONTENT = {
 3. **Memories.** Horizontal scroll-snap row of polaroids (one per view on mobile). Tap to flip and show `back` text. Missing photo → card hidden (onerror).
 4. **Letter.** Envelope; tap to open, letter slides up onto lined paper. Paragraphs fade in via IntersectionObserver. Signature in Homemade Apple.
 5. **Gifts.** Coupon-styled cards with a canvas scratch layer (pointer events, `destination-out` brush). A card counts as revealed at ≥55% cleared, then auto-clears. The `final` card is locked ("Scratch the others first 👀") until all non-final cards are revealed. Optional `link` renders as a button.
-6. **Finale.** Hearts + confetti, "I love you, Samantha ❤️", button "Read it all again" → hub.
+6. **Finale.** A hand-sketched SVG bouquet blooms in (stems draw via `stroke-dashoffset`, then petals scale/rotate open, staggered ~3s total), with floating hearts + a confetti burst; then "I love you, Samantha ❤️" in Caveat and a "Read it all again" button → hub. Reduced-motion: bouquet shown fully drawn, no confetti.
 
 **Music:** if `music` is set, a 🔈 toggle in the corner, muted by default.
 
