@@ -78,6 +78,16 @@
     return total ? clear / total : 0;
   }
 
+  // open.spotify.com share link -> { kind, src } for an embed iframe, or null if it isn't one.
+  function spotifyEmbed(url) {
+    var u;
+    try { u = new URL(url); } catch (e) { return null; }
+    if (u.protocol !== 'https:' || u.hostname !== 'open.spotify.com') return null;
+    var m = u.pathname.match(/^\/(?:intl-[a-z-]+\/)?(track|playlist|album|episode)\/([A-Za-z0-9]+)\/?$/);
+    if (!m) return null;
+    return { kind: m[1], src: 'https://open.spotify.com/embed/' + m[1] + '/' + m[2] + '?utm_source=generator' };
+  }
+
   function validateContent(c) {
     if (!c) return ['window.CONTENT is missing'];
     var e = [];
@@ -103,6 +113,7 @@
     startScreen: startScreen,
     pickToExtinguish: pickToExtinguish,
     clearedFraction: clearedFraction,
+    spotifyEmbed: spotifyEmbed,
     validateContent: validateContent
   };
 });

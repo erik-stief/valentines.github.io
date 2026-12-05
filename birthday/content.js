@@ -78,6 +78,14 @@ window.CONTENT = {
     }
   ],
 
-  // Optional song; a 🔈 toggle appears (muted until tapped). Set to null to hide.
-  music: "../DashBoard/Our%20Relationship%20So%20Far/music/Ordinary%20.mp3"
+  // 🎶 button in the corner opens the "Our songs" panel. Nothing plays until she taps.
+  // Our own song file (plays in full). Set to null to drop it.
+  music: "../DashBoard/Our%20Relationship%20So%20Far/music/Ordinary%20.mp3",
+  musicTitle: "Ordinary",
+
+  // ✏️ ERIK: paste Spotify share links (songs, albums or playlists), one per line.
+  // Full songs play if she's logged into Spotify in the browser; otherwise 30-second previews.
+  spotify: [
+    "https://open.spotify.com/track/1Tj2BTNIMWcxmlixm3P06c"
+  ]
 };

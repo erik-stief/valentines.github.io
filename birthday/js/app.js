@@ -60,27 +60,8 @@
     if (go) App.show(go.dataset.go);
   });
 
-  function setupMusic() {
-    var btn = document.getElementById('music-toggle');
-    if (!C || !C.music) return;
-    var audio = new Audio(C.music);
-    audio.loop = true;
-    btn.hidden = false;
-    btn.addEventListener('click', function () {
-      if (audio.paused) {
-        audio.play().then(function () {
-          btn.textContent = '🔊'; btn.setAttribute('aria-label', 'Mute music');
-        }).catch(function (err) { console.error('Music failed to play', err); });
-      } else {
-        audio.pause();
-        btn.textContent = '🔈'; btn.setAttribute('aria-label', 'Play music');
-      }
-    });
-  }
-
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('[data-name]').forEach(function (n) { n.textContent = C ? C.name : ''; });
-    setupMusic();
     App.show(L.startScreen(state, flags));
   });
 })();

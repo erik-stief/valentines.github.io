@@ -11,7 +11,12 @@
   <link rel="stylesheet" href="css/scrapbook.css">
 </head>
 <body>
-  <button id="music-toggle" class="music-toggle" aria-label="Play music" hidden>🔈</button>
+  <button id="music-toggle" class="music-toggle" aria-label="Our songs" aria-controls="music-panel" aria-expanded="false" hidden>🎶</button>
+  <aside id="music-panel" class="music-panel" aria-label="Our songs">
+    <div class="music-head"><h2>Our songs 🎶</h2><button type="button" class="close" aria-label="Close">✕</button></div>
+    <div class="songs"></div>
+    <p class="hint">Spotify plays full songs if you're logged in, otherwise a preview.</p>
+  </aside>
   <main>
     <section class="screen page" data-screen="gate">
       <span class="tape pink" style="--r:-6deg; left:10%"></span>
@@ -151,6 +156,7 @@
   <script src="js/letter.js"></script>
   <script src="js/scratch.js"></script>
   <script src="js/finale.js"></script>
+  <script src="js/music.js"></script>
   <!-- screen scripts -->
 </body>
 </html>

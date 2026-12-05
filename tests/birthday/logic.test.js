@@ -86,3 +86,15 @@ test('validateContent accepts good content and flags problems', () => {
   assert.ok(L.validateContent(bad).some(m => m.includes('final')));
   assert.deepEqual(L.validateContent(undefined), ['window.CONTENT is missing']);
 });
+
+test('spotifyEmbed converts share links to embed links and strips tracking', () => {
+  assert.deepEqual(
+    L.spotifyEmbed('https://open.spotify.com/track/1Tj2BTNIMWcxmlixm3P06c?si=8gMkxtytRwSgEOSEvGGoeQ&utm_source=sms'),
+    { kind: 'track', src: 'https://open.spotify.com/embed/track/1Tj2BTNIMWcxmlixm3P06c?utm_source=generator' });
+  assert.equal(L.spotifyEmbed('https://open.spotify.com/intl-fr/playlist/37i9dQZF1DXcBWIGoYBM5M?si=x').src,
+    'https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?utm_source=generator');
+  assert.equal(L.spotifyEmbed('https://open.spotify.com/album/4aawyAB9vmqN3uQ7FjRGTy').kind, 'album');
+  assert.equal(L.spotifyEmbed('https://evil.example.com/track/1Tj2BTNIMWcxmlixm3P06c'), null);
+  assert.equal(L.spotifyEmbed('not a url'), null);
+  assert.equal(L.spotifyEmbed('https://open.spotify.com/user/someone'), null);
+});
