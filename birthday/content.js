@@ -27,6 +27,7 @@ window.CONTENT = {
   // ✏️ ERIK: captions describe the photo; rewrite the `back` notes and add dates if you like.
   memories: [
     { photo: "photos/photo-01.jpg", caption: "All dressed up 🎄", date: "", back: "✏️ ERIK: Look at us! You looked absolutely stunning that night." },
+    { video: "photos/video-01.mp4", caption: "Press play 🎥", date: "" },
     { photo: "photos/photo-08.jpg", caption: "Sailing days ⛵", date: "", back: "✏️ ERIK: Sun, water, and you. Perfect day." },
     { photo: "photos/photo-04.jpg", caption: "Paddleboard crew", date: "", back: "✏️ ERIK: a line about this day on the lake." },
     { photo: "photos/photo-05.jpg", caption: "Queen of the lake", date: "", back: "✏️ ERIK: a line about this photo." },
@@ -63,10 +64,10 @@ window.CONTENT = {
     },
     {
       title: "Elite Boyfriend: Holiday Edition™",
-      // ✏️ ERIK: your perks + the TikTok URL in `link`.
+      // ✏️ ERIK: your perks.
       body: "Holiday upgrade unlocked: hot chocolate on demand, unlimited Christmas movie picks, and I wrap all the gifts.",
-      link: null,
-      linkText: "The TikTok that started it 🎬"
+      link: "https://www.instagram.com/reel/De77gZYKxhB/",
+      linkText: "The video that started it 🎬"
     },
     {
       title: "Your electric blanket! 🔌🛏️",
