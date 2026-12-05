@@ -12,42 +12,45 @@ window.CONTENT = {
   unlockAt: "2026-12-05T00:00:00-05:00",
 
   secret: {
-    // ✏️ ERIK: swap for a question only she'd know. List every spelling she might type.
-    question: "Who's the goodest boy in our favourite photo together? 🐶",
-    answers: ["milo"],
+    // Capitals, spaces, accents and punctuation are ignored; add any other spellings she might type.
+    question: "Name the fruit-flavoured little gremlin who knocks stuff off tables just to watch it fall 😼🍈",
+    answers: [
+      "cantaloupe", "cantalope", "cantolope", "cantelope", "canteloupe", "cantaloup", "cantelop", "cantalop",
+      "canta loupe", "cantaloupe the cat"
+    ],
     wrong: [
       "Nice try, imposter 🕵️",
+      "Hiss! Wrong answer 😾",
       "Hmm… are you SURE you're Samantha? 🤨",
-      "Wrong! The birthday girl would know this 😤",
+      "He would be so offended right now 🙀",
       "One more try, cutie 🥺"
     ]
   },
 
   // Photos from Teams (Downloads/Image*.jpg), resized into birthday/photos/.
-  // ✏️ ERIK: captions describe the photo; rewrite the `back` notes and add dates if you like.
+  // Captions show under each photo; `back` is the note on the back when she taps it.
   memories: [
-    { photo: "photos/photo-01.jpg", caption: "All dressed up 🎄", date: "", back: "✏️ ERIK: Look at us! You looked absolutely stunning that night." },
+    { photo: "photos/photo-01.jpg", caption: "All dressed up 🎄", date: "", back: "Look at us! You looked absolutely stunning." },
     { video: "photos/video-01.mp4", caption: "Press play 🎥", date: "" },
-    { photo: "photos/photo-08.jpg", caption: "Sailing days ⛵", date: "", back: "✏️ ERIK: Sun, water, and you. Perfect day." },
-    { photo: "photos/photo-04.jpg", caption: "Paddleboard crew", date: "", back: "✏️ ERIK: a line about this day on the lake." },
-    { photo: "photos/photo-05.jpg", caption: "Queen of the lake", date: "", back: "✏️ ERIK: a line about this photo." },
-    { photo: "photos/photo-13.jpg", caption: "Haunt at Wonderland 👻", date: "", back: "✏️ ERIK: You were braver than me (maybe)." },
-    { photo: "photos/photo-11.jpg", caption: "Glow-in-the-dark adventures", date: "", back: "✏️ ERIK: a line about this night." },
-    { photo: "photos/photo-12.jpg", caption: "Pulling the sword 🗡️", date: "", back: "✏️ ERIK: Clearly the chosen one." },
-    { photo: "photos/photo-07.jpg", caption: "Nap champion 😴", date: "", back: "✏️ ERIK: My favourite cozy girl (and her blanket buddy)." },
-    { photo: "photos/photo-06.jpg", caption: "The whole crew", date: "", back: "✏️ ERIK: a line about everyone who loves you." },
-    { photo: "photos/photo-10.jpg", caption: "Family time", date: "", back: "✏️ ERIK: a line about this day." },
-    { photo: "photos/photo-03.jpg", caption: "Getting festive", date: "", back: "✏️ ERIK: a line about this one." },
-    { photo: P + "Milo.png", caption: "Favourite photo", date: "", back: "This is my favourite photo of us, we will have to recreate it with our own dog someday." }
+    { photo: "photos/photo-08.jpg", caption: "Sailing days ⛵", date: "", back: "Sun, water, and you. Perfect day." },
+    { photo: "photos/photo-04.jpg", caption: "Paddleboard crew", date: "", back: "Best kind of day: sunshine, a lake, and you." },
+    { photo: "photos/photo-05.jpg", caption: "Queen of the lake", date: "", back: "Queen of the lake, and queen of my heart 👑" },
+    { photo: "photos/photo-13.jpg", caption: "Haunt at Wonderland 👻", date: "", back: "I'll hold your hand through any haunted house 👻" },
+    { photo: "photos/photo-11.jpg", caption: "Glow-in-the-dark adventures", date: "", back: "Even in the dark, you light everything up ✨" },
+    { photo: "photos/photo-12.jpg", caption: "Pulling the sword 🗡️", date: "", back: "Clearly the chosen one 🗡️" },
+    { photo: "photos/photo-07.jpg", caption: "Nap champion 😴", date: "", back: "My favourite cozy girl (and her blanket buddy)." },
+    { photo: "photos/photo-06.jpg", caption: "The whole crew", date: "", back: "So many people who love you, and I'm the luckiest one of them." },
+    { photo: "photos/photo-10.jpg", caption: "Family time", date: "", back: "Every day with your people is a good day." },
+    { photo: "photos/photo-03.jpg", caption: "Getting festive", date: "", back: "Your holiday spirit makes everything feel like home 🎄" }
   ],
 
   letter: {
     greeting: "Happy Birthday, my love,",
     // ✏️ ERIK: DRAFT — rewrite in your own words.
     paragraphs: [
-      "Twenty-four looks really good on you. I wanted to make you something you could open again whenever you want — a little scrapbook of us, made just for you.",
-      "✏️ ERIK: a favourite memory from this past year, and why it mattered to you.",
-      "Thank you for matching my energy, for putting up with all my football talk, and for making ordinary days feel like the best ones. I love who I am when I'm with you.",
+      "Twenty-four looks really good on you. I wanted to make you something you could open again whenever you want... a little scrapbook of us, made just for you.",
+      "This year I thought I'd make you something I am good at, you may have the crafty artistic talent, but I can do something similar with the internet😌",
+      "Thank you for matching my energy, for putting up with all my flaws, and for making ordinary days feel like the best ones. I love who I am when I'm with you.",
       "This year I'm going for Elite Boyfriend status. Consider this your official notice. 😌",
       "I can't wait to see everything 24 brings you, and I'm so lucky I get to be right there next to you for all of it."
     ],
