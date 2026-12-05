@@ -86,6 +86,10 @@ window.CONTENT = {
   // ✏️ ERIK: paste Spotify share links (songs, albums or playlists), one per line.
   // Full songs play if she's logged into Spotify in the browser; otherwise 30-second previews.
   spotify: [
-    "https://open.spotify.com/track/1Tj2BTNIMWcxmlixm3P06c"
+    "https://open.spotify.com/track/1Tj2BTNIMWcxmlixm3P06c", // Elements
+    "https://open.spotify.com/track/1g5i1byPHCxk4SimWBIvg7", // Barefoot Hearts
+    "https://open.spotify.com/track/3vWCKiZLjjFd2ECYl8HVnc", // Dawn
+    "https://open.spotify.com/track/7ETIZFr7163zFcz3RxKk5O", // The First Time
+    "https://open.spotify.com/track/020UjitYfNBmDvriLukdBu"  // Your Nonsense Makes Sense
   ]
 };
