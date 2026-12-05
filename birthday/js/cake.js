@@ -62,7 +62,13 @@ App.register('cake', function (el) {
     msg.textContent = 'Listening… blow! 🌬️';
     audioCtx = new AC();               // created inside the tap so iOS allows it
     if (audioCtx.resume) audioCtx.resume();
+    // If the permission prompt is ignored/dismissed the promise can hang forever: nudge toward tapping.
+    var nudge = setTimeout(function () {
+      if (!stream && !finished) msg.textContent = 'Mic not cooperating? Just tap the candles! 👆';
+    }, 5000);
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
+      clearTimeout(nudge);
+      if (finished) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
       stream = s;
       var an = audioCtx.createAnalyser();
       an.fftSize = 1024;
@@ -86,6 +92,7 @@ App.register('cake', function (el) {
         if (!finished) raf = requestAnimationFrame(loop);
       })(performance.now());
     }).catch(function (err) {
+      clearTimeout(nudge);
       console.warn('Mic unavailable', err);
       stopMic();
       blowBtn.disabled = false;
