@@ -165,3 +165,31 @@ h2 { font-size: 2rem; }
 .cake-msg { min-height: 1.5em; font-size: 1.25rem; }
 .party-text { color: var(--rose); animation: fadeIn .8s ease both; }
 @media (max-width: 360px) { .cake-wrap { transform: scale(.88); transform-origin: top center; } }
+
+/* ---------- Memories ---------- */
+.reel {
+  display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 30px 12% 30px; margin: 0 -20px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.reel::-webkit-scrollbar { display: none; }
+.polaroid {
+  position: relative; flex: 0 0 76%; max-width: 340px; margin: 0; cursor: pointer;
+  scroll-snap-align: center; transform: rotate(var(--tilt, 0deg)); perspective: 1000px;
+}
+.polaroid .tape { left: 50%; margin-left: -48px; }
+.flip { position: relative; transition: transform .7s; transform-style: preserve-3d; }
+.polaroid.flipped .flip { transform: rotateY(180deg); }
+.front, .back {
+  background: #fff; padding: 12px 12px 18px; box-shadow: 0 8px 20px rgba(74, 59, 47, .2);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.front img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: #eee; }
+.front figcaption { font-family: var(--hand); font-size: 1.6rem; margin-top: 8px; line-height: 1.1; }
+.date { color: var(--muted); }
+.back {
+  position: absolute; inset: 0; transform: rotateY(180deg); padding: 22px;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  background: #fffdf3 repeating-linear-gradient(transparent 0 31px, #e6dccb 31px 32px);
+}
+.back p { font-family: var(--hand); font-size: 1.5rem; line-height: 1.2; margin: 0 0 10px; }
+.back small { color: var(--muted); }
